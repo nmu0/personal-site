@@ -1,451 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dana Khasanov</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Dana Khasanov: computer science student, informatics minor, and TA at the University of Washington in Seattle.">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<canvas id="grid-canvas" aria-hidden="true"></canvas>
+<!-- HERO: rayquaza + vine -->
+<header class="hero" id="hero">
+    <img class="sticker vine" src="stickers/vine.webp" alt="">
+    <!-- data-warp makes a sticker move. see the notes in script.js -->
+    <img class="sticker rayquaza" src="stickers/rayquaza.webp" alt="Rayquaza in green scanlines, slowly twisting"
+         data-warp="both" data-amp="15" data-speed="1.1">
 
-<nav id="nav">
-    <a href="#hero" class="nav-logo">&lt;DK/&gt;</a>
-    <ul class="nav-links">
-        <li><a href="#about">about</a></li>
-        <li><a href="#skills">skills</a></li>
-        <li><a href="#coursework">courses</a></li>
-        <li><a href="#projects">projects</a></li>
-        <li><a href="#experience">exp</a></li>
-        <li><a href="#resume">resume</a></li>
-        <li><a href="#contact">contact</a></li>
-    </ul>
-</nav>
+    <div class="words">
+        <nav aria-label="Sections">
+            <a href="#about">about</a>
+            <a href="#skills">skills</a>
+            <a href="#coursework">courses</a>
+            <a href="#projects">projects</a>
+            <a href="#experience">experience</a>
+            <a href="#resume">resume</a>
+            <a href="#contact">contact</a>
+        </nav>
 
-<section class="hero" id="hero">
-    <div class="hero-left">
-        <div class="hero-pre">// initializing<span class="blink-dots">...</span></div>
-        <h1 class="hero-name">
-            <span id="typed-name"></span><span class="cursor-blink">█</span>
-        </h1>
-        <div class="hero-tags">
-            <span class="htag">full_stack</span>
-            <span class="htag">ml</span>
-            <span class="htag">systems</span>
-            <span class="htag">seattle_wa</span>
-        </div>
-        <p class="hero-bio">
-            CS @ University of Washington. I build things end-to-end.
+        <h1>Dana<br>Khasanov</h1>
+
+        <p class="bio">
+            CS major and Informatics minor @ University of Washington. I love building fun projects!
             React frontends, Node backends, ML experiments, low-level C.
-            I'm involved in a couple clubs :D
+            I'm pretty involved in school :D
         </p>
-        <div class="hero-ctas">
-            <a href="https://github.com/nmu0" target="_blank" class="btn">[ github ]</a>
-            <a href="https://www.linkedin.com/in/dana-khasanov-53b652343" target="_blank" class="btn">[ linkedin ]</a>
-            <a href="mailto:oregano365@gmail.com" class="btn">[ email ]</a>
-        </div>
+        <p>full stack, ml, systems,
+            Seattle WA</p>
+        <p class="links">
+            <a href="https://github.com/nmu0" target="_blank" rel="noopener">github</a>
+            <a href="https://www.linkedin.com/in/dana-khasanov-53b652343" target="_blank" rel="noopener">linkedin</a>
+            <a href="mailto:oregano365@gmail.com">email</a>
+        </p>
     </div>
+</header>
 
-    <div class="hero-right" aria-hidden="true">
-        <div class="code-window">
-            <div class="code-window-bar">
-                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-                <span class="code-window-title">dana.json</span>
-            </div>
-            <pre class="code-body"><span class="ct">{</span>
-  <span class="ck">"name"</span><span class="cp">:</span> <span class="cs">"Dana Khasanov"</span><span class="cp">,</span>
-  <span class="ck">"location"</span><span class="cp">:</span> <span class="cs">"Seattle, WA"</span><span class="cp">,</span>
-  <span class="ck">"degree"</span><span class="cp">:</span> <span class="cs">"B.S. Computer Science"</span><span class="cp">,</span>
-  <span class="ck">"school"</span><span class="cp">:</span> <span class="cs">"UW Seattle"</span><span class="cp">,</span>
-  <span class="ck">"stack"</span><span class="cp">:</span> <span class="ct">[</span>
-    <span class="cs">"React"</span><span class="cp">,</span> <span class="cs">"Node.js"</span><span class="cp">,</span>
-    <span class="cs">"Python"</span><span class="cp">,</span> <span class="cs">"C"</span><span class="cp">,</span> <span class="cs">"AWS"</span>
-  <span class="ct">]</span><span class="cp">,</span>
-  <span class="ck">"status"</span><span class="cp">:</span> <span class="cs">"open_to_internships"</span><span class="cp">,</span>
-  <span class="ck">"coffee_level"</span><span class="cp">:</span> <span class="cn">0.12</span>
-<span class="ct">}</span></pre>
-        </div>
-    </div>
-</section>
+<main>
 
-<!-- 01 ABOUT — Glaceon -->
-<section class="section" id="about">
-    <div class="section-header">
-        <div class="section-pokemon">
-            <img src="https://img.pokemondb.net/sprites/x-y/normal/glaceon.png" alt="Glaceon" class="poke-sprite" />
-            <span class="poke-label">glaceon</span>
+    <!-- ABOUT: dog + cd -->
+    <section id="about">
+        <div class="sticker dog" role="img" aria-label="A pixelated beagle puppy in headphones, bopping its head">
+            <img class="dog-body" src="stickers/dog-body.webp" alt="">
+            <img class="dog-head" src="stickers/dog-head.webp" alt="">
         </div>
-        <h2 class="sh-title">about_me</h2>
-        <div class="sh-line"></div>
-    </div>
-    <div class="about-grid">
-        <div class="about-text">
+        <div class="sticker cd" aria-hidden="true">
+            <img class="cd-disc" src="stickers/cd.webp" alt="">
+            <img class="cd-note" src="stickers/cd-note.webp" alt="">
+        </div>
+
+        <div class="words">
+            <h2>About me</h2>
             <p>
-                I'm a Computer Science student at the University of Washington in Seattle.
+                I'm a Computer Science student at the University of Washington in Seattle, minoring in Informatics.
                 I work across the full stack, building UIs in React, APIs in Node.js,
                 and occasionally dropping into C when performance matters.
             </p>
             <p>
-                Outside of code: I coach swimming, go outside, mentor high schoolers learning HTML and CSS,
-                and have a borderline unhealthy relationship with niche music and anime.
+                I'm also a TA for <a href="https://courses.cs.washington.edu/courses/cse170/27wi/" target="_blank" rel="noopener">CSE 170</a>
+                (artificial intelligence) and CSE 340 (interaction programming).
+            </p>
+            <p>
+                Outside of code: I coach swimming, go outside, mentor high schoolers learning HTML and CSS, and listen to much music.
                 I want to build software that's actually useful.
             </p>
-            <div class="about-meta">
-                <div class="meta-row"><span class="meta-k">school</span><span class="meta-v">University of Washington, Seattle</span></div>
-                <div class="meta-row"><span class="meta-k">degree</span><span class="meta-v">B.S. Computer Science</span></div>
-                <div class="meta-row"><span class="meta-k">email</span><span class="meta-v"><a href="mailto:oregano365@gmail.com">oregano365@gmail.com</a></span></div>
+            <dl>
+                <div><dt>school:</dt><dd>University of Washington, Seattle</dd></div>
+                <div><dt>major:</dt><dd>B.S. Computer Science</dd></div>
+                <div><dt>minor:</dt><dd>Informatics</dd></div>
+                <div><dt>status:</dt><dd>open 2 work</dd></div>
+                <div><dt>email:</dt><dd><a href="mailto:oregano365@gmail.com">oregano365@gmail.com</a></dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- SKILLS: chess + sprite can + goldfish -->
+    <section id="skills">
+        <img class="sticker fish fish-1" src="stickers/goldfish-1.webp" alt="" data-warp="rows" data-from="0.7" data-to="0" data-amp="14" data-speed="2.4">
+        <img class="sticker fish fish-2" src="stickers/goldfish-2.webp" alt="" data-warp="cols" data-from="0.3" data-to="1" data-amp="12" data-speed="3.2">
+        <img class="sticker fish fish-3" src="stickers/goldfish-3.webp" alt="" data-warp="rows" data-from="0.3" data-to="1" data-amp="9" data-speed="2.8">
+        <div class="sticker chess" role="img" aria-label="A chess king and pawn floating over their board">
+            <img class="chess-board" src="stickers/chess-board.webp" alt="">
+            <img class="chess-pawn" src="stickers/chess-pawn.webp" alt="">
+            <img class="chess-king" src="stickers/chess-king.webp" alt="">
+        </div>
+        <img class="sticker can" src="stickers/can.webp" alt="A crushed Sprite can">
+
+        <div class="words">
+            <h2>Skills</h2>
+            <div class="skill-lists">
+                <div>
+                    <h3>Languages</h3>
+                    <ul>
+                        <li>JavaScript</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>Python</li>
+                        <li>C</li>
+                        <li>Java</li>
+                        <li>SQLite</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Frameworks &amp; tools</h3>
+                    <ul>
+                        <li>React</li>
+                        <li>Node.js</li>
+                        <li>Flutter</li>
+                        <li>AWS</li>
+                        <li>Git</li>
+                        <li>GitHub</li>
+                        <li>IntelliJ</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Concepts</h3>
+                    <ul>
+                        <li>Machine Learning</li>
+                        <li>Data Structures</li>
+                        <li>Parallelism</li>
+                        <li>Systems Programming</li>
+                        <li>Cybersecurity</li>
+                        <li>UI/UX Design</li>
+                    </ul>
+                </div>
             </div>
         </div>
-        <div class="about-art" aria-hidden="true">
-            <svg viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path class="snake-path" d="M130 290 C80 260 60 220 90 190 C120 160 160 170 150 140 C140 110 100 100 110 70 C120 40 160 30 155 10"
-                      stroke="#3a86ff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
-                <path class="snake-path-2" d="M130 290 C170 265 185 230 160 200 C135 170 100 175 108 148 C116 120 148 105 140 78 C132 52 105 44 108 18"
-                      stroke="#3a86ff" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
-                <circle class="orb" cx="155" cy="10" r="5" fill="#3a86ff" opacity="0.9"/>
-                <circle cx="155" cy="10" r="14" fill="none" stroke="#3a86ff" stroke-width="0.5" opacity="0.25" class="orb"/>
-                <line x1="30" y1="80"  x2="230" y2="80"  stroke="#3a86ff" stroke-width="0.3" opacity="0.15"/>
-                <line x1="30" y1="160" x2="230" y2="160" stroke="#3a86ff" stroke-width="0.3" opacity="0.15"/>
-                <line x1="30" y1="240" x2="230" y2="240" stroke="#3a86ff" stroke-width="0.3" opacity="0.15"/>
-                <path d="M35 45 L35 22 L58 22" stroke="#3a86ff" stroke-width="1.2" opacity="0.4"/>
-                <path d="M225 45 L225 22 L202 22" stroke="#3a86ff" stroke-width="1.2" opacity="0.4"/>
-                <path d="M35 275 L35 298 L58 298" stroke="#3a86ff" stroke-width="1.2" opacity="0.4"/>
-                <path d="M225 275 L225 298 L202 298" stroke="#3a86ff" stroke-width="1.2" opacity="0.4"/>
-            </svg>
+    </section>
+
+    <!-- COURSEWORK: snake + glaceon + braille stars -->
+    <section id="coursework">
+        <img class="sticker snake" src="stickers/snake.webp" alt="A white snake winding through magenta flowers">
+        <img class="sticker stardust" src="stickers/stardust.webp" alt="">
+
+        <div class="words">
+            <h2>UW coursework</h2>
+            <p>Relevant classes @ University of Washington, Seattle</p>
+            <img class="sticker glaceon" src="stickers/glaceon.webp" alt="Glaceon lying down with an ice cream cone">
+            <table>
+                <tr><th scope="row">CSE 121</th><td><b>Introduction to Computer Programming I</b><br>First introduction to programming: computational thinking, problem decomposition, and writing correct code.</td></tr>
+                <tr><th scope="row">CSE 143X</th><td><b>Computer Programming II/III (accelerated)</b><br>Accelerated OOP, recursion, data structures, and algorithmic thinking in Java.</td></tr>
+                <tr><th scope="row">CSE 311</th><td><b>Foundations of Computing I</b><br>Logic, sets, proofs, and number theory as foundations for computer science.</td></tr>
+                <tr><th scope="row">CSE 312</th><td><b>Foundations of Computing II</b><br>Probability, combinatorics, and statistical reasoning applied to computing.</td></tr>
+                <tr><th scope="row">CSE 331</th><td><b>Software Design &amp; Implementation</b><br>Software engineering principles: design, testing, abstraction, and writing maintainable code.</td></tr>
+                <tr><th scope="row">CSE 332</th><td><b>Data Structures &amp; Parallelism</b><br>Advanced data structures, algorithm analysis, and concurrent computation.</td></tr>
+                <tr><th scope="row">CSE 333</th><td><b>Systems Programming</b><br>C and C++ close to the machine: memory management, file and network I/O, and concurrency.</td></tr>
+                <tr><th scope="row">CSE 340</th><td><b>Interaction Programming</b><br>Building interactive applications: event-driven programming, UI design, and accessibility.</td></tr>
+                <tr><th scope="row">CSE 344</th><td><b>Introduction to Data Management</b><br>Relational databases, SQL, query optimization, and data modeling at scale.</td></tr>
+                <tr><th scope="row">CSE 351</th><td><b>The Hardware/Software Interface</b><br>Memory, caching, x86 assembly, and C programming. How hardware meets software.</td></tr>
+                <tr><th scope="row">CSE 446</th><td><b>Machine Learning</b><br>Supervised/unsupervised learning, neural networks, and model evaluation.</td></tr>
+                <tr><th scope="row">CSE 484</th><td><b>Computer Security</b><br>Threat modeling, cryptography, and software and web security. Thinking like an attacker to build safer systems.</td></tr>
+                <tr><th scope="row">MATH 208</th><td><b>Linear Algebra</b><br>Vectors, matrices, transformations, and eigenvalues. The math behind ML and graphics.</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- PROJECTS: fish vortex + mew -->
+    <section id="projects">
+        <img class="sticker vortex" src="stickers/vortex.webp" alt="A spiral of fish breaking apart into pixels">
+        <img class="sticker mew" src="stickers/mew.webp" alt="A low-poly Mew, tail swaying"
+             data-warp="cols" data-from="0.58" data-to="1" data-amp="22" data-speed="1.8">
+
+        <div class="words">
+            <h2>Projects</h2>
+
+            <article>
+                <h3><a href="https://nmu0.github.io/Photo-World/" target="_blank" rel="noopener">Photo World</a></h3>
+                <p>My little project! A deployed web experience built and maintained just for fun. Browse it live to see what I build when there's no assignment attached &lt;3</p>
+                <p><small>Personal, Creative, Deployed, GitHub Pages</small></p>
+            </article>
+
+            <article>
+                <h3><a href="https://smartsched-lyart.vercel.app/" target="_blank" rel="noopener">SmartSched</a></h3>
+                <p>Full-stack scheduling app with React and Node.js. REST API backend, real-world calendar logic, clean responsive UI. End-to-end product from DB schema to user flows.</p>
+                <p><small>React, Node.js, REST API, Git</small></p>
+            </article>
+
+            <article>
+                <h3><a href="https://bridge-eight-ruddy.vercel.app/" target="_blank" rel="noopener">Bridge</a></h3>
+                <p>Opportunity-discovery platform built for Changemakers in Computing, helping students find internships, scholarships, and mentorships they're actually eligible for. Supabase auth and Postgres backend, deployed on Vercel.</p>
+                <p><small>JavaScript, HTML/CSS, Supabase, Vercel</small></p>
+            </article>
+
+            <article>
+                <h3><a href="https://machine-status-roan.vercel.app/" target="_blank" rel="noopener">Machine Status</a></h3>
+                <p>Crowdsourced status tracker for Pokémon card vending machines, built because the one at my local Safeway sat broken for over a month with no way to check without driving over. React frontend, Supabase/Postgres backend, Leaflet map showing live-reported status.</p>
+                <p><small>React, Supabase, Leaflet, Vercel</small></p>
+            </article>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE: gold flowers + sabr -->
+    <section id="experience">
+        <img class="sticker flowers" src="stickers/flowers.webp" alt="Red flowers over a gold leaf disc">
+        <img class="sticker sabr" src="stickers/sabr.webp" alt="Arabic calligraphy of the word sabr, patience">
+
+        <div class="words">
+            <h2>Experience</h2>
+
+            <article>
+                <h3>Teaching Assistant, CSE 170</h3>
+                <p class="where">University of Washington, starting 01/2027</p>
+                <p>Supporting <a href="https://courses.cs.washington.edu/courses/cse170/27wi/" target="_blank" rel="noopener">Principles, Applications, and Impacts of Artificial Intelligence</a>, a brand new course for students from any background. Helping them see how AI models actually work, test where they fall short, and question what they change for everyone else.</p>
+            </article>
+
+            <article>
+                <h3>Teaching Assistant, CSE 340</h3>
+                <p class="where">University of Washington, 09/2026 – present</p>
+                <p>Supporting instruction for Interaction Programming. Holding office hours, grading assignments, and helping students debug Flutter/Dart projects covering event handling, graphical layout, and accessibility.</p>
+            </article>
+
+            <article>
+                <h3>CiC Mentor, Web Dev</h3>
+                <p class="where">Changemakers / CiC, 04/2026 – 09/2026</p>
+                <p>Teaching JS, HTML and CSS to high school students via structured curriculum. Individualized guidance, group sessions, mentee application review.</p>
+            </article>
+
+            <article>
+                <h3>Swim Coach</h3>
+                <p class="where">Mountlake Terrace Aquatics, ongoing</p>
+                <p>Designed and ran safe, engaging practice sessions across skill levels. Coaching strategy, group dynamics, athlete development.</p>
+            </article>
+
+            <article>
+                <h3>Database Assistant</h3>
+                <p class="where">Nonprofit Organization, previously</p>
+                <p>Managed donor databases, ensured data integrity, and supported organizational operations through structured record keeping.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- RESUME + CONTACT: written on the blank part of the face -->
+    <div class="face">
+        <img class="eyes" src="stickers/eyes.webp" alt="A pair of eyes brushed in blue ink">
+
+        <div class="face-words">
+            <section id="resume">
+                <h2>Resume</h2>
+                <p><a href="./DanaKhasanov_technicalResume_9:9:26.pdf" target="_blank">DanaKhasanov_Resume.pdf</a></p>
+                <p><small>Last updated September 2026</small></p>
+            </section>
+
+            <section id="contact">
+                <h2>Contact</h2>
+                <p>Open to internships, cool collabs, and solving problems.</p>
+                <ul>
+                    <li>email: <a href="mailto:oregano365@gmail.com">oregano365@gmail.com</a></li>
+                    <li>github: <a href="https://github.com/nmu0" target="_blank" rel="noopener">github.com/nmu0</a></li>
+                    <li>linkedin: <a href="https://www.linkedin.com/in/dana-khasanov-53b652343" target="_blank" rel="noopener">dana-khasanov-53b652343</a></li>
+                </ul>
+            </section>
         </div>
     </div>
-</section>
 
-<!-- 02 SKILLS — Mew -->
-<section class="section" id="skills">
-    <div class="section-header">
-        <div class="section-pokemon">
-            <img src="https://img.pokemondb.net/sprites/ruby-sapphire/normal/mew.png" alt="Mew" class="poke-sprite" />
-            <span class="poke-label">mew</span>
-        </div>
-        <h2 class="sh-title">skills</h2>
-        <div class="sh-line"></div>
-    </div>
-    <div class="skills-grid">
+</main>
 
-        <div class="skill-block">
-            <div class="sb-label">languages</div>
-            <div class="sb-items">
-                <span class="skill-pill"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
-                <span class="skill-pill"><i class="devicon-html5-plain colored"></i> HTML</span>
-                <span class="skill-pill"><i class="devicon-css3-plain colored"></i> CSS</span>
-                <span class="skill-pill"><i class="devicon-python-plain colored"></i> Python</span>
-                <span class="skill-pill"><i class="devicon-c-plain colored"></i> C</span>
-                <span class="skill-pill"><i class="devicon-java-plain colored"></i> Java</span>
-                <span class="skill-pill"><i class="devicon-sqlite-plain colored"></i> SQLite</span>
-            </div>
-        </div>
-
-        <div class="skill-block">
-            <div class="sb-label">frameworks &amp; tools</div>
-            <div class="sb-items">
-                <span class="skill-pill"><i class="devicon-react-original colored"></i> React</span>
-                <span class="skill-pill"><i class="devicon-nodejs-plain colored"></i> Node.js</span>
-                <span class="skill-pill"><i class="devicon-flutter-plain colored"></i> Flutter</span>
-                <span class="skill-pill"><i class="devicon-amazonwebservices-plain-wordmark colored"></i> AWS</span>
-                <span class="skill-pill"><i class="devicon-git-plain colored"></i> Git</span>
-                <span class="skill-pill"><i class="devicon-github-original"></i> GitHub</span>
-                <span class="skill-pill"><i class="devicon-intellij-plain colored"></i> IntelliJ</span>
-            </div>
-        </div>
-
-        <div class="skill-block">
-            <div class="sb-label">concepts</div>
-            <div class="sb-items">
-                <span class="skill-pill">⚡ Machine Learning</span>
-                <span class="skill-pill">⚡ Data Structures</span>
-                <span class="skill-pill">⚡ Parallelism</span>
-                <span class="skill-pill">⚡ Systems Programming</span>
-                <span class="skill-pill">⚡ Cybersecurity</span>
-                <span class="skill-pill">⚡ UI/UX Design</span>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- 03 COURSEWORK — Absol -->
-<section class="section" id="coursework">
-    <div class="section-header">
-        <div class="section-pokemon">
-            <img src="https://img.pokemondb.net/sprites/diamond-pearl/normal/absol.png" alt="Absol" class="poke-sprite" />
-            <span class="poke-label">absol</span>
-        </div>
-        <h2 class="sh-title">uw_coursework</h2>
-        <div class="sh-line"></div>
-    </div>
-    <p class="section-sub">Relevant classes @ University of Washington, Seattle</p>
-    <div class="course-grid">
-        <div class="course-card">
-            <div class="cc-dept">CSE 121</div>
-            <div class="cc-name">Introduction to Computer Programming I</div>
-            <p class="cc-desc">First introduction to programming: computational thinking, problem decomposition, and writing correct code.</p>
-        </div>
-        <div class="course-card">
-            <div class="cc-dept">CSE 143X</div>
-            <div class="cc-name">Computer Programming II/III (accelerated)</div>
-            <p class="cc-desc">Accelerated OOP, recursion, data structures, and algorithmic thinking in Java.</p>
-        </div>
-        <div class="course-card">
-            <div class="cc-dept">CSE 311</div>
-            <div class="cc-name">Foundations of Computing I</div>
-            <p class="cc-desc">Logic, sets, proofs, and number theory as foundations for computer science.</p>
-        </div>
-        <div class="course-card">
-            <div class="cc-dept">CSE 312</div>
-            <div class="cc-name">Foundations of Computing II</div>
-            <p class="cc-desc">Probability, combinatorics, and statistical reasoning applied to computing.</p>
-        </div>
-        <div class="course-card">
-            <div class="cc-dept">CSE 331</div>
-            <div class="cc-name">Software Design &amp; Implementation</div>
-            <p class="cc-desc">Software engineering principles: design, testing, abstraction, and writing maintainable code.</p>
-        </div>
-        <div class="course-card">
-            <div class="cc-dept">CSE 332</div>
-            <div class="cc-name">Data Structures &amp; Parallelism</div>
-            <p class="cc-desc">Advanced data structures, algorithm analysis, and concurrent computation.</p>
-        </div>
-        <div class="course-card">
-            <div class="cc-dept">CSE 340</div>
-            <div class="cc-name">Interaction Programming</div>
-            <p class="cc-desc">Building interactive applications: event-driven programming, UI design, and accessibility.</p>
-        </div>
-        <div class="course-card">
-            <div class="cc-dept">CSE 344</div>
-            <div class="cc-name">Introduction to Data Management</div>
-            <p class="cc-desc">Relational databases, SQL, query optimization, and data modeling at scale.</p>
-        </div>
-        <div class="course-card">
-            <div class="cc-dept">CSE 351</div>
-            <div class="cc-name">The Hardware/Software Interface</div>
-            <p class="cc-desc">Memory, caching, x86 assembly, and C programming. How hardware meets software.</p>
-        </div>
-        <div class="course-card">
-            <div class="cc-dept">CSE 446</div>
-            <div class="cc-name">Machine Learning</div>
-            <p class="cc-desc">Supervised/unsupervised learning, neural networks, and model evaluation.</p>
-        </div>
-        <div class="course-card">
-            <div class="cc-dept">MATH 208</div>
-            <div class="cc-name">Linear Algebra</div>
-            <p class="cc-desc">Vectors, matrices, transformations, and eigenvalues. The math behind ML and graphics.</p>
-        </div>
-    </div>
-</section>
-
-<!-- 04 PROJECTS — Charizard -->
-<section class="section" id="projects">
-    <div class="section-header">
-        <div class="section-pokemon">
-            <img src="https://img.pokemondb.net/sprites/x-y/shiny/charizard-mega-y.png" alt="Charizard" class="poke-sprite" />
-            <span class="poke-label">charizard</span>
-        </div>
-        <h2 class="sh-title">projects</h2>
-        <div class="sh-line"></div>
-    </div>
-    <div class="project-list">
-
-        <div class="project-card featured">
-            <div class="pc-top">
-                <span class="pc-num">01</span>
-                <a href="https://nmu0.github.io/Photo-World/" target="_blank" class="pc-link">[ live site ↗ ]</a>
-            </div>
-            <h3 class="pc-name">Photo World</h3>
-            <p class="pc-desc">My little project! A deployed web experience built and maintained just for fun. Browse it live to see what I build when there's no assignment attached &lt;3</p>
-            <div class="pc-tags">
-                <span class="ptag">Personal</span>
-                <span class="ptag">Creative</span>
-                <span class="ptag">Deployed</span>
-                <span class="ptag">GitHub Pages</span>
-            </div>
-        </div>
-
-        <div class="project-card">
-            <div class="pc-top">
-                <span class="pc-num">02</span>
-                <a href="https://smartsched-lyart.vercel.app/" target="_blank" class="pc-link">[ live site ↗ ]</a>
-            </div>
-            <h3 class="pc-name">SmartSched</h3>
-            <p class="pc-desc">Full-stack scheduling app with React and Node.js. REST API backend, real-world calendar logic, clean responsive UI. End-to-end product from DB schema to user flows.</p>
-            <div class="pc-tags">
-                <span class="ptag"><i class="devicon-react-original colored"></i> React</span>
-                <span class="ptag"><i class="devicon-nodejs-plain colored"></i> Node.js</span>
-                <span class="ptag">REST API</span>
-                <span class="ptag"><i class="devicon-git-plain colored"></i> Git</span>
-            </div>
-        </div>
-
-        <div class="project-card featured">
-            <div class="pc-top">
-                <span class="pc-num">03</span>
-                <a href="https://bridge-eight-ruddy.vercel.app/" target="_blank" class="pc-link">[ live site ↗ ]</a>
-            </div>
-            <h3 class="pc-name">Bridge</h3>
-            <p class="pc-desc">Opportunity-discovery platform built for Changemakers in Computing, helping students find internships, scholarships, and mentorships they're actually eligible for. Supabase auth and Postgres backend, deployed on Vercel.</p>
-            <div class="pc-tags">
-                <span class="ptag"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
-                <span class="ptag"><i class="devicon-html5-plain colored"></i> HTML/CSS</span>
-                <span class="ptag">Supabase</span>
-                <span class="ptag">Vercel</span>
-            </div>
-        </div>
-
-        <div class="project-card featured">
-            <div class="pc-top">
-                <span class="pc-num">04</span>
-                <a href="https://machine-status-roan.vercel.app/" target="_blank" class="pc-link">[ live site ↗ ]</a>
-            </div>
-            <h3 class="pc-name">Machine Status</h3>
-            <p class="pc-desc">Crowdsourced status tracker for Pokémon card vending machines — built because the one at my local Safeway sat broken for over a month with no way to check without driving over. React frontend, Supabase/Postgres backend, Leaflet map showing live-reported status.</p>
-            <div class="pc-tags">
-                <span class="ptag"><i class="devicon-react-original colored"></i> React</span>
-                <span class="ptag">Supabase</span>
-                <span class="ptag">Leaflet</span>
-                <span class="ptag">Vercel</span>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- 05 EXPERIENCE — Suicune -->
-<section class="section" id="experience">
-    <div class="section-header">
-        <div class="section-pokemon">
-            <img src="https://img.pokemondb.net/sprites/ruby-sapphire/normal/suicune.png" alt="Suicune" class="poke-sprite" />
-            <span class="poke-label">suicune</span>
-        </div>
-        <h2 class="sh-title">experience</h2>
-        <div class="sh-line"></div>
-    </div>
-    <div class="exp-list">
-        <div class="exp-item">
-            <div class="exp-left">
-                <div class="exp-date">09/2026 – present</div>
-                <div class="exp-connector"></div>
-            </div>
-            <div class="exp-right">
-                <div class="exp-role">Teaching Assistant | CSE 340</div>
-                <div class="exp-org">University of Washington</div>
-                <p class="exp-desc">Supporting instruction for Interaction Programming. Holding office hours, grading assignments, and helping students debug Flutter/Dart projects covering event handling, graphical layout, and accessibility.</p>            </div>
-        </div>
-        <div class="exp-item">
-            <div class="exp-left">
-                <div class="exp-date">04/2026 – 09/2026</div>
-                <div class="exp-connector"></div>
-            </div>
-            <div class="exp-right">
-                <div class="exp-role">CiC Mentor | Web Dev</div>
-                <div class="exp-org">Changemakers / CiC</div>
-                <p class="exp-desc">Teaching JS, HTML and CSS to high school students via structured curriculum. Individualized guidance, group sessions, mentee application review.</p>
-            </div>
-        </div>
-        <div class="exp-item">
-            <div class="exp-left">
-                <div class="exp-date">ongoing</div>
-                <div class="exp-connector"></div>
-            </div>
-            <div class="exp-right">
-                <div class="exp-role">Swim Coach</div>
-                <div class="exp-org">Mountlake Terrace Aquatics</div>
-                <p class="exp-desc">Designed and ran safe, engaging practice sessions across skill levels. Coaching strategy, group dynamics, athlete development.</p>
-            </div>
-        </div>
-        <div class="exp-item">
-            <div class="exp-left">
-                <div class="exp-date">prev</div>
-                <div class="exp-connector"></div>
-            </div>
-            <div class="exp-right">
-                <div class="exp-role">Database Assistant</div>
-                <div class="exp-org">Nonprofit Organization</div>
-                <p class="exp-desc">Managed donor databases, ensured data integrity, and supported organizational operations through structured record keeping.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 06 CONTACT — Ninetales -->
-<section class="section" id="contact">
-    <div class="section-header">
-        <div class="section-pokemon">
-            <img src="https://img.pokemondb.net/sprites/diamond-pearl/normal/ninetales.png" alt="Ninetales" class="poke-sprite" />
-            <span class="poke-label">ninetales</span>
-        </div>
-        <h2 class="sh-title">contact</h2>
-        <div class="sh-line"></div>
-    </div>
-    <div class="contact-wrap">
-        <p class="contact-lead">Open to internships, cool collabs, and solving problems.</p>
-        <div class="contact-links">
-            <a href="mailto:oregano365@gmail.com" class="contact-row">
-                <span class="cr-label">email</span>
-                <span class="cr-val">oregano365@gmail.com</span>
-                <span class="cr-arrow">→</span>
-            </a>
-            <a href="https://github.com/nmu0" target="_blank" class="contact-row">
-                <span class="cr-label">github</span>
-                <span class="cr-val">github.com/nmu0</span>
-                <span class="cr-arrow">→</span>
-            </a>
-            <a href="https://www.linkedin.com/in/dana-khasanov-53b652343" target="_blank" class="contact-row">
-                <span class="cr-label">linkedin</span>
-                <span class="cr-val">dana-khasanov-53b652343</span>
-                <span class="cr-arrow">→</span>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- 07 RESUME — Mewtwo -->
-<section class="section" id="resume">
-    <div class="section-header">
-        <div class="section-pokemon">
-            <img src="https://img.pokemondb.net/sprites/diamond-pearl/normal/mewtwo.png" alt="Mewtwo" class="poke-sprite" />
-            <span class="poke-label">mewtwo</span>
-        </div>
-        <h2 class="sh-title">resume</h2>
-        <div class="sh-line"></div>
-    </div>
-    <div class="resume-wrap">
-        <div class="resume-card">
-            <div class="resume-icon">
-                <svg viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="4" y="4" width="44" height="58" rx="3" stroke="#3a86ff" stroke-width="1.5" opacity="0.6"/>
-                    <rect x="1" y="1" width="44" height="58" rx="3" stroke="#3a86ff" stroke-width="1" opacity="0.2" transform="translate(3,3)"/>
-                    <line x1="13" y1="20" x2="39" y2="20" stroke="#3a86ff" stroke-width="1.5" opacity="0.7" stroke-linecap="round"/>
-                    <line x1="13" y1="29" x2="39" y2="29" stroke="#3a86ff" stroke-width="1.5" opacity="0.5" stroke-linecap="round"/>
-                    <line x1="13" y1="38" x2="30" y2="38" stroke="#3a86ff" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
-                    <line x1="13" y1="47" x2="34" y2="47" stroke="#3a86ff" stroke-width="1.5" opacity="0.3" stroke-linecap="round"/>
-                    <path class="resume-fold" d="M35 4 L52 4 L52 21 Z" fill="#0e0e0e" stroke="#3a86ff" stroke-width="1" opacity="0.5"/>
-                </svg>
-            </div>
-            <div class="resume-info">
-                <div class="resume-title">DanaKhasanov_Resume.pdf</div>
-                <div class="resume-meta">Last updated · April 2026</div>
-            </div>
-            <a href="DanaKhasanov_technicalResume_9:9:26.pdf" target="_blank" class="resume-btn">
-                <span>open</span>
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M2 12L12 2M12 2H6M12 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-            </a>
-        </div>
-    </div>
-</section>
-
-<footer class="footer">
-    <span>&lt;DK/&gt; © 2026</span>
-    <span class="footer-r">Seattle, WA &nbsp;·&nbsp; built with ♥ and 300mg daily caffeine</span>
+<!-- FOOTER: the page fades into fog, then forest -->
+<footer>
+    <img class="forest" src="stickers/forest.webp" alt="A foggy evergreen forest and meadow scattered with paper stars">
+    <img class="sticker leopard" src="stickers/leopard.webp" alt="A snow leopard, tail swishing"
+         data-warp="cols" data-from="0.47" data-to="0" data-amp="20" data-speed="1.4">
+    <p>
+        Dana Khasanov © 2026<br>
+        Seattle, WA. Built with ♥ and 300mg daily caffeine
+    </p>
 </footer>
 
 <script src="script.js"></script>

@@ -1,170 +1,98 @@
-// ── GRID CANVAS + PARTICLES + COMETS ─────────────────────────
-const canvas = document.getElementById('grid-canvas');
-const ctx    = canvas.getContext('2d');
+// ── MOVING STICKERS ───────────────────────────────────────────
+// Any <img> with data-warp gets swapped for a canvas that bends the picture.
+//   data-warp   "rows"  = slide thin rows left/right
+//               "cols"  = slide thin columns up/down
+//               "both"  = rows then columns, which looks like twisting
+//   data-amp    how far it bends, in image pixels
+//   data-speed  how fast
+//   data-from / data-to   only bend part of it (0 to 1 across the image).
+//               still at "from", full bend at "to". good for tails!
+const STRIP = 2;    // strip thickness in image pixels
+const calm  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function resizeCanvas() {
-    canvas.width  = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+function makeWarp(img) {
+    const { warp, amp = 10, speed = 1, from, to } = img.dataset;
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const A = Number(amp), S = Number(speed);
+    const pad = Math.ceil(A) + 2;               // room to bend into
+    const W = w + pad * 2, H = h + pad * 2;
 
-const GRID  = 60;
-let mouseX = -999, mouseY = -999;
-document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
-
-// ── FLOATING PARTICLES ────────────────────────────────────────
-let particles = [];
-
-function initParticles() {
-    particles = [];
-    const count = Math.floor((canvas.width * canvas.height) / 28000);
-    for (let i = 0; i < count; i++) {
-        particles.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            r: Math.random() * 1.5 + 0.3,
-            dx: (Math.random() - 0.5) * 0.18,
-            dy: (Math.random() - 0.5) * 0.18,
-            opacity: Math.random() * 0.5 + 0.1,
-            pulse: Math.random() * Math.PI * 2,
-        });
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    canvas.className = img.className;
+    if (img.alt) {
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', img.alt);
+    } else {
+        canvas.setAttribute('aria-hidden', 'true');
     }
-}
-initParticles();
+    const ctx = canvas.getContext('2d');
 
-// ── COMETS ────────────────────────────────────────────────────
-let comets = [];
+    // clean copy with padding, plus a scratch layer for two-step warps
+    const source = document.createElement('canvas');
+    source.width = W; source.height = H;
+    source.getContext('2d').drawImage(img, pad, pad);
+    const scratch = document.createElement('canvas');
+    scratch.width = W; scratch.height = H;
+    const sctx = scratch.getContext('2d');
 
-function spawnComet() {
-    const fromTop = Math.random() > 0.5;
-    comets.push({
-        x: fromTop ? Math.random() * canvas.width : 0,
-        y: fromTop ? 0 : Math.random() * canvas.height,
-        len: Math.random() * 120 + 60,
-        speed: Math.random() * 3 + 2,
-        angle: Math.PI / 4 + (Math.random() - 0.5) * 0.3,
-        opacity: 1,
-        life: 1,
-    });
-}
+    // how much position p (0 to 1) is allowed to move
+    const strength = p => {
+        if (from === undefined) return 1;
+        const r = (p - from) / (to - from);
+        return Math.min(1, Math.max(0, r)) ** 1.6;
+    };
 
-setInterval(spawnComet, Math.random() * 4000 + 4000);
-
-function drawAll() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    const cols = Math.ceil(canvas.width  / GRID) + 1;
-    const rows = Math.ceil(canvas.height / GRID) + 1;
-
-    ctx.strokeStyle = 'rgba(58,134,255,0.05)';
-    ctx.lineWidth   = 0.5;
-    for (let c = 0; c <= cols; c++) {
-        ctx.beginPath(); ctx.moveTo(c * GRID, 0); ctx.lineTo(c * GRID, canvas.height); ctx.stroke();
+    function rows(src, dst, t) {
+        dst.clearRect(0, 0, W, H);
+        for (let y = 0; y < H; y += STRIP) {
+            const p = y / H;
+            const dx = A * strength(p) * Math.sin(t * S - p * 5);
+            dst.drawImage(src, 0, y, W, STRIP, dx, y, W, STRIP);
+        }
     }
-    for (let r = 0; r <= rows; r++) {
-        ctx.beginPath(); ctx.moveTo(0, r * GRID); ctx.lineTo(canvas.width, r * GRID); ctx.stroke();
-    }
-
-    for (let c = 0; c < cols; c++) {
-        for (let r = 0; r < rows; r++) {
-            const x = c * GRID, y = r * GRID;
-            const dist = Math.hypot(x - mouseX, y - mouseY);
-            const glow = Math.max(0, 1 - dist / 220);
-            ctx.beginPath();
-            ctx.arc(x, y, glow > 0.05 ? 1.5 + glow * 2.5 : 0.8, 0, Math.PI * 2);
-            ctx.fillStyle = glow > 0.05
-                ? `rgba(58,134,255,${0.15 + glow * 0.6})`
-                : 'rgba(58,134,255,0.12)';
-            ctx.fill();
+    function cols(src, dst, t) {
+        dst.clearRect(0, 0, W, H);
+        for (let x = 0; x < W; x += STRIP) {
+            const p = x / W;
+            const dy = A * strength(p) * Math.sin(t * S - p * 4);
+            dst.drawImage(src, x, 0, STRIP, H, x, dy, STRIP, H);
         }
     }
 
-    for (const p of particles) {
-        p.x += p.dx; p.y += p.dy;
-        p.pulse += 0.02;
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
-        const alpha = p.opacity * (0.7 + 0.3 * Math.sin(p.pulse));
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(58,134,255,${alpha})`;
-        ctx.fill();
+    function draw(t) {
+        if (warp === 'rows') rows(source, ctx, t);
+        else if (warp === 'cols') cols(source, ctx, t);
+        else { rows(source, sctx, t); cols(scratch, ctx, t * 0.8 + 1); }
     }
 
-    comets = comets.filter(c => c.life > 0);
-    for (const c of comets) {
-        c.x += Math.cos(c.angle) * c.speed;
-        c.y += Math.sin(c.angle) * c.speed;
-        c.life -= 0.008;
-
-        const tailX = c.x - Math.cos(c.angle) * c.len;
-        const tailY = c.y - Math.sin(c.angle) * c.len;
-        const grad = ctx.createLinearGradient(tailX, tailY, c.x, c.y);
-        grad.addColorStop(0, 'rgba(255,60,60,0)');
-        grad.addColorStop(1, `rgba(255,120,100,${c.life * 0.7})`);
-        ctx.beginPath();
-        ctx.moveTo(tailX, tailY);
-        ctx.lineTo(c.x, c.y);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        const headGrad = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 6);
-        headGrad.addColorStop(0, `rgba(255,140,120,${c.life * 0.9})`);
-        headGrad.addColorStop(1, 'rgba(255,60,60,0)');
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, 6, 0, Math.PI * 2);
-        ctx.fillStyle = headGrad;
-        ctx.fill();
-    }
-
-    requestAnimationFrame(drawAll);
+    draw(0);
+    img.replaceWith(canvas);
+    return { canvas, draw, visible: false };
 }
-drawAll();
 
-// ── TYPEWRITER HERO ───────────────────────────────────────────
-const target = '> Dana_Khasanov';
-const el     = document.getElementById('typed-name');
-let i = 0;
-
-function type() {
-    if (i < target.length) {
-        el.textContent += target[i++];
-        setTimeout(type, i < 3 ? 80 : 55 + Math.random() * 45);
+const warps = [];
+const onScreen = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+        const item = warps.find(w => w.canvas === entry.target);
+        if (item) item.visible = entry.isIntersecting;
     }
+});
+
+if (!calm) {
+    document.querySelectorAll('img[data-warp]').forEach(img => {
+        const start = () => {
+            const item = makeWarp(img);
+            warps.push(item);
+            onScreen.observe(item.canvas);
+        };
+        if (img.complete && img.naturalWidth) start();
+        else img.addEventListener('load', start, { once: true });
+    });
+
+    requestAnimationFrame(function frame(ms) {
+        for (const w of warps) if (w.visible) w.draw(ms / 1000);
+        requestAnimationFrame(frame);
+    });
 }
-setTimeout(type, 400);
-
-// ── SCROLL REVEAL ─────────────────────────────────────────────
-const reveals = document.querySelectorAll(
-    '.skill-block, .course-card, .project-card, .exp-item, .contact-row, .about-text, .about-art, .resume-card'
-);
-reveals.forEach(el => el.classList.add('reveal'));
-
-const observer = new IntersectionObserver(entries => {
-    entries.forEach((entry, idx) => {
-        if (entry.isIntersecting) {
-            setTimeout(() => entry.target.classList.add('visible'), idx * 55);
-            observer.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.1 });
-reveals.forEach(el => observer.observe(el));
-
-// ── ACTIVE NAV LINK ───────────────────────────────────────────
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
-
-const sectionObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            navLinks.forEach(a => a.style.color = '');
-            const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-            if (active) active.style.color = 'var(--accent)';
-        }
-    });
-}, { threshold: 0.35 });
-sections.forEach(s => sectionObserver.observe(s));
